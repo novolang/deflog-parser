@@ -5,7 +5,7 @@ All notable changes to deflog-parser are recorded here. The format is
 package follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 with the pre-1.0 rule that a breaking change bumps the MINOR number.
 
-## Unreleased — 2026-10-10
+## 0.1.0 — 2026-11-03
 
 ### Fixed
 
@@ -18,6 +18,8 @@ with the pre-1.0 rule that a breaking change bumps the MINOR number.
   No line under `src/` changed: nothing here worked around the missing
   symbol, so there is nothing to revert.  The 0.1.0 entry below is left
   as written, and its `Known` section is no longer true.
+
+This release requires novo 0.23.0 or later.
 
 ## 0.1.0 — 2026-10-10
 
@@ -121,6 +123,10 @@ defect rather than a language decision.
   exit from every green suite.  One function, `fmtspec.one_byte`, is
   the only place a byte becomes a string, and every cross-module call
   is qualified.
+
+## 0.0.4 — 2026-10-25
+
+A file that names a sibling module's type, function or constant now has the `use` line for that module (E2033, E2003).  No signature and no behaviour changed.
 
 ## [0.0.3] — 2026-10-06
 

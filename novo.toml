@@ -16,7 +16,7 @@ category    = "embedded"
 tags        = ["defmt", "logging", "format-string", "parser", "embedded", "deferred-format", "sans-io"]
 repository  = "https://github.com/novolang/deflog-parser"
 maintainers = ["novo-lang"]
-novo        = ">= 0.20.2"
+novo        = ">= 0.23.0"
 
 [docs.pages]
 "README.md" = "The format-string grammar, parsed"
