@@ -276,10 +276,6 @@ fn slice_eq(s: Str, lo: Int, hi: Int, lit: Str) -> Bool
             same = false
     same
 
-// is_digit says whether a byte is one of the ten that spell a number.
-fn is_digit(b: Int) -> Bool
-    b >= 48 and b <= 57
-
 // span_is_digits says whether every byte of a range is a digit, which
 // is what separates `0..4` from a range-shaped piece of junk.
 fn span_is_digits(s: Str, lo: Int, hi: Int) -> Bool
@@ -287,7 +283,7 @@ fn span_is_digits(s: Str, lo: Int, hi: Int) -> Bool
         return false
     var ok = true
     for i in lo..hi
-        if not is_digit(str.byte_at_or(s, i, 0))
+        if not ascii.is_digit(str.byte_at_or(s, i, 0))
             ok = false
     ok
 
@@ -296,7 +292,7 @@ fn span_is_digits(s: Str, lo: Int, hi: Int) -> Bool
 fn digit_end(s: Str, lo: Int) -> Int
     var out = lo
     for i in lo..str.len(s)
-        if out == i and is_digit(str.byte_at_or(s, i, 0))
+        if out == i and ascii.is_digit(str.byte_at_or(s, i, 0))
             out = i + 1
     out
 

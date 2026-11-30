@@ -1,6 +1,6 @@
 [package]
 name        = "deflog-parser"
-version     = "0.1.1"
+version     = "0.1.2"
 description = "The deferred-logging format-string grammar: type hints, display hints, bitfields, escaped braces and positional or implicit indices, parsed into a typed fragment list with refusals that name the byte and the reason.  Wire-compatible with defmt's grammar; the parse allocates only the list."
 license     = "Apache-2.0"
 
@@ -16,7 +16,7 @@ category    = "embedded"
 tags        = ["defmt", "logging", "format-string", "parser", "embedded", "deferred-format", "sans-io"]
 repository  = "https://github.com/novolang/deflog-parser"
 maintainers = ["novo-lang"]
-novo        = ">= 0.23.0"
+novo        = ">= 0.26.7"
 
 [docs.pages]
 "README.md" = "The format-string grammar, parsed"

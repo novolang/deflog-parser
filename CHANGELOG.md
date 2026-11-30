@@ -5,6 +5,13 @@ All notable changes to deflog-parser are recorded here. The format is
 package follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 with the pre-1.0 rule that a breaking change bumps the MINOR number.
 
+## 0.1.2 — 2026-11-30
+
+### Changed
+
+- The private `is_digit` of `fmtspec` is `ascii.is_digit` at its three call sites in `fmtspec` and `fmtparse`, 4 lines.  No signature or answer of the package changed.
+- The toolchain floor is 0.26.7, the release whose first `ascii` call in a device image links no extra byte.
+
 ## 0.1.1 — 2026-11-30
 
 ### Changed

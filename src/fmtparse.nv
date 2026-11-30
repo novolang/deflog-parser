@@ -75,7 +75,7 @@ fn is_bad_zero_pad(text: Str) -> Bool
     if n > 0 and str.byte_at_or(text, 0, 0) == 35
         i = 1
     if i < n and str.byte_at_or(text, i, 0) == 48
-        return not fmtspec.is_digit(str.byte_at_or(text, i + 1, -1))
+        return not ascii.is_digit(str.byte_at_or(text, i + 1, -1))
     false
 
 // hole_kind is the wire type a hole names.  A bitfield range is checked
