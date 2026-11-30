@@ -5,6 +5,12 @@ All notable changes to deflog-parser are recorded here. The format is
 package follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 with the pre-1.0 rule that a breaking change bumps the MINOR number.
 
+## 0.1.1 — 2026-11-30
+
+### Changed
+
+- The answers of `list.try_push` that the parser drops on purpose are written as `let _ =`.  Each list is built with a capacity that holds every push, so the answer never carries a fault.  No signature or answer of the package changed.
+
 ## 0.1.0 — 2026-11-03
 
 ### Fixed

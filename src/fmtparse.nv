@@ -266,7 +266,7 @@ pub fn parse_with(format: Str, mode: DeflogMode) -> Result<[DeflogFragment], Def
                                 close = c
                         lit = lit + fmtspec.substr(format, start, k)
                         if str.len(lit) > 0
-                            list.try_push(frags, FragLiteral(lit))
+                            let _ = list.try_push(frags, FragLiteral(lit))
                         lit = ""
                         let stop = index_stop(format, k + 1, close)
                         if fmtspec.digit_end(format, k + 1) != stop
@@ -304,7 +304,7 @@ pub fn parse_with(format: Str, mode: DeflogMode) -> Result<[DeflogFragment], Def
         if start < n
             lit = lit + fmtspec.substr(format, start, n)
         if str.len(lit) > 0
-            list.try_push(frags, FragLiteral(lit))
+            let _ = list.try_push(frags, FragLiteral(lit))
         return Ok(frags)
 
 // check is the refusal a parse would give, or `None` if it would
@@ -367,7 +367,7 @@ pub fn arg_types(fragments: [DeflogFragment]) -> Result<[DeflogArgType], DeflogP
         let count = param_count(fragments)
         var out: [DeflogArgType] = list.with_capacity(count)
         for i in 0..count
-            list.try_push(out, kind_of(fragments, i))
+            let _ = list.try_push(out, kind_of(fragments, i))
         // The list is one type per index; this pass is what refuses a
         // list that was built by hand and reads one index twice.
         for j in 0..fragments.len()
@@ -404,9 +404,9 @@ pub fn literals(fragments: [DeflogFragment]) -> [Str]
             if let FragLiteral(text) = fragments[i]
                 run = run + text
             else if let FragParam(p) = fragments[i]
-                list.try_push(out, run)
+                let _ = list.try_push(out, run)
                 run = ""
-        list.try_push(out, run)
+        let _ = list.try_push(out, run)
         return out
 
 // max_bitfield_end is the highest bit any bitfield hole reads out of
