@@ -61,14 +61,6 @@ pub fn level_token(l: DeflogLevel) -> Str
         LogWarn  => "warn"
         LogError => "error"
 
-// fold_byte lowercases one ASCII letter and passes every other byte
-// through, which is enough for the words this module compares.
-fn fold_byte(b: Int) -> Int
-    if b >= 65 and b <= 90
-        b + 32
-    else
-        b
-
 // eq_ignore_case compares two strings byte by byte with ASCII letters
 // folded.  The level word arrives from a command line, and a person who
 // typed `INFO` meant `info`; folding in place avoids building a second
@@ -78,7 +70,7 @@ fn eq_ignore_case(a: Str, b: Str) -> Bool
         return false
     var same = true
     for i in 0..str.len(a)
-        if fold_byte(str.byte_at_or(a, i, 0)) != fold_byte(str.byte_at_or(b, i, 0))
+        if ascii.lower(str.byte_at_or(a, i, 0)) != ascii.lower(str.byte_at_or(b, i, 0))
             same = false
     same
 
